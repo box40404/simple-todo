@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <title>Список задач</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try { var t = localStorage.getItem('todo-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) { }
+  </script>
+</head>
+
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Список задач</h1>
+        <p class="sub" id="date"></p>
+      </div>
+      <button type="button" class="theme" id="theme"></button>
+    </header>
+
+    <form id="form" class="card" autocomplete="off">
+      <div class="field">
+        <label for="input">Новая задача</label>
+        <input type="text" id="input" placeholder="Что нужно сделать?" maxlength="200">
+      </div>
+      <button type="submit" class="add">Добавить</button>
+    </form>
+    <p class="error" id="error" role="alert"></p>
+
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Фильтр задач">
+        <button type="button" data-filter="all" aria-pressed="true">Все</button>
+        <button type="button" data-filter="active" aria-pressed="false">Активные</button>
+        <button type="button" data-filter="done" aria-pressed="false">Выполненные</button>
+      </div>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+
+    <div class="card">
+      <ul id="list"></ul>
+      <div class="empty" id="empty" hidden></div>
+    </div>
+
+    <div class="footer">
+      <button type="button" class="clear" id="clear" hidden>Удалить выполненные</button>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastMsg"></span>
+    <button type="button" id="undo">Отменить</button>
+  </div>
+</body>
+
+<script src="script.js"></script>
+
+</html>
